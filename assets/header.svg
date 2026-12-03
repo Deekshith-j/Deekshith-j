@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="880" height="180">
+  <defs>
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#30363d" opacity="0.65"/>
+    </pattern>
+    <linearGradient id="fadeEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="878" height="178" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes rise1 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes rise2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulseRing {
+      0% { r: 4; opacity: 0.9; }
+      100% { r: 16; opacity: 0; }
+    }
+    .cursor { animation: blink 1.1s step-end infinite; }
+    .iso-a { animation: rise1 4s ease-in-out infinite; }
+    .iso-b { animation: rise2 5s ease-in-out infinite; }
+    .ring { animation: pulseRing 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+  </style>
+
+  <!-- Native GitHub Dark Card -->
+  <rect x="1" y="1" width="878" height="178" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Subtle architectural dot matrix -->
+    <rect x="0" y="0" width="880" height="180" fill="url(#dotGrid)"/>
+
+    <!-- Minimal Isometric Wireframe Accent (Right) -->
+    <g transform="translate(650, 22)" stroke-width="1.2" fill="none">
+      <!-- Base isometric grid -->
+      <polygon points="90,115 160,80 90,45 20,80" stroke="#21262d" fill="#161b22" fill-opacity="0.5"/>
+      <polygon points="90,115 160,80 160,92 90,127" stroke="#21262d" fill="#0d1117"/>
+      <polygon points="90,115 20,80 20,92 90,127" stroke="#21262d" fill="#0d1117"/>
+
+      <!-- Isometric Tower 1 -->
+      <g class="iso-a">
+        <polygon points="64,74 84,64 64,54 44,64" stroke="#39d353" fill="#0e4429" fill-opacity="0.7"/>
+        <polygon points="64,74 84,64 84,88 64,98" stroke="#26a641" fill="#006d32" fill-opacity="0.45"/>
+        <polygon points="64,74 44,64 44,88 64,98" stroke="#26a641" fill="#0e4429" fill-opacity="0.65"/>
+      </g>
+
+      <!-- Isometric Tower 2 (Tallest) -->
+      <g class="iso-b">
+        <polygon points="96,58 118,47 96,36 74,47" stroke="#39d353" fill="#26a641" fill-opacity="0.85"/>
+        <polygon points="96,58 118,47 118,90 96,101" stroke="#39d353" fill="#006d32" fill-opacity="0.6"/>
+        <polygon points="96,58 74,47 74,90 96,101" stroke="#39d353" fill="#0e4429" fill-opacity="0.8"/>
+      </g>
+
+      <!-- Isometric Tower 3 -->
+      <g class="iso-a">
+        <polygon points="122,82 140,73 122,64 104,73" stroke="#2ea043" fill="#0e4429" fill-opacity="0.75"/>
+        <polygon points="122,82 140,73 140,94 122,103" stroke="#238636" fill="#006d32" fill-opacity="0.5"/>
+        <polygon points="122,82 104,73 104,94 122,103" stroke="#238636" fill="#0e4429" fill-opacity="0.65"/>
+      </g>
+    </g>
+
+    <!-- Top Metadata Line -->
+    <circle cx="34" cy="34" r="4" fill="#39d353"/>
+    <circle cx="34" cy="34" r="4" fill="none" stroke="#39d353" stroke-width="1.2" class="ring"/>
+    <text x="48" y="38" fill="#8b949e" font-size="12" letter-spacing="0.8" class="mono">
+      github.com/Deekshith-j
+    </text>
+
+    <!-- Main Name -->
+    <text x="32" y="92" fill="#f0f6fc" font-size="40" font-weight="700" letter-spacing="-0.8" class="sans">
+      Deekshith J
+    </text>
+
+    <!-- Subtitle / Terminal Prompt -->
+    <text x="34" y="128" fill="#8b949e" font-size="14" class="mono">
+      <tspan fill="#39d353">~/</tspan><tspan fill="#e6edf3">software-engineer</tspan>  ·  full-stack, AI systems &amp; tooling<tspan fill="#39d353" class="cursor">_</tspan>
+    </text>
+  </g>
+</svg>
