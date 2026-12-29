@@ -59,8 +59,14 @@
 
 <br/>
 
+### Tech Stack
+
 <div align="center">
-  <img src="./assets/rhythm.svg" alt="Monthly Rhythm and Weekly Cadence" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,ts,js,react,nextjs,nodejs,flask,fastapi,tailwind,postgres,docker,git,github,vscode&theme=dark&perline=14" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,js,react,nextjs,nodejs,flask,fastapi,tailwind,postgres,docker,git,github,vscode&theme=light&perline=14" />
+    <img src="https://skillicons.dev/icons?i=py,ts,js,react,nextjs,nodejs,flask,fastapi,tailwind,postgres,docker,git,github,vscode&theme=dark&perline=14" alt="Tech Stack" />
+  </picture>
 </div>
 
 <br/>
