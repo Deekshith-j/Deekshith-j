@@ -60,11 +60,7 @@
 <br/>
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Deekshith-j/Deekshith-j/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Deekshith-j/Deekshith-j/output/github-snake.svg" />
-    <img alt="Contribution Snake" src="https://raw.githubusercontent.com/Deekshith-j/Deekshith-j/output/github-snake-dark.svg" width="100%" />
-  </picture>
+  <img src="./assets/rhythm.svg" alt="Monthly Rhythm and Weekly Cadence" width="100%" />
 </div>
 
 <br/>

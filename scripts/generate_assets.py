@@ -863,6 +863,142 @@ def generate_project_card_svg(repo: dict) -> str:
 """
 
 
+def generate_rhythm_svg(days) -> str:
+    """
+    Generate a bespoke 'Engineering Rhythm' SVG:
+    Left: 12-month rolling commit bar + trend curve.
+    Right: Day-of-week shipping cadence with peak day highlighted.
+    """
+    W, H = 880, 198
+
+    # Monthly buckets (last 12 months)
+    month_totals: dict[str, int] = {}
+    month_order: list[str] = []
+    dow_totals = [0] * 7  # 0=Mon .. 6=Sun
+
+    for d in days:
+        d_str = d.get("date", "")
+        cnt = int(d.get("count", 0))
+        if not d_str:
+            continue
+        try:
+            parsed = dt.datetime.strptime(d_str, "%Y-%m-%d")
+        except ValueError:
+            continue
+        key = parsed.strftime("%Y-%m")
+        if key not in month_totals:
+            month_totals[key] = 0
+            month_order.append(key)
+        month_totals[key] += cnt
+        dow_totals[parsed.weekday()] += cnt
+
+    recent_months = month_order[-12:]
+    m_vals = [month_totals[k] for k in recent_months] or [0]
+    m_max = max(max(m_vals), 1)
+    peak_m_idx = m_vals.index(max(m_vals)) if m_vals else 0
+
+    # Left panel chart geometry (inside x: 1..548)
+    cx0, cy0, cw, ch = 36, 66, 482, 92
+    n = max(len(recent_months), 1)
+    slot = cw / n
+    bar_w = min(slot * 0.56, 22)
+
+    bars_svg = []
+    curve_pts = []
+    for i, key in enumerate(recent_months):
+        val = month_totals[key]
+        bh = max((val / m_max) * ch, 3.0 if val > 0 else 1.5)
+        bx = cx0 + i * slot + (slot - bar_w) * 0.5
+        by = cy0 + ch - bh
+        mid_x = bx + bar_w * 0.5
+        curve_pts.append((mid_x, by))
+
+        if i == peak_m_idx and val > 0:
+            fill = "#f2cc60"
+            op = "0.95"
+        elif val > 0:
+            fill = "#39d353"
+            op = f"{0.38 + 0.52 * (val / m_max):.2f}"
+        else:
+            fill = "#1f2937"
+            op = "0.55"
+
+        bars_svg.append(
+            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="3" fill="{fill}" opacity="{op}"/>'
+        )
+        m_label = dt.datetime.strptime(key + "-01", "%Y-%m-%d").strftime("%b")
+        bars_svg.append(
+            f'<text x="{mid_x:.1f}" y="{cy0 + ch + 18}" text-anchor="middle" fill="#6e7681" font-size="9.5" class="mono">{m_label}</text>'
+        )
+        if i == peak_m_idx and val > 0:
+            bars_svg.append(
+                f'<text x="{mid_x:.1f}" y="{by - 6:.1f}" text-anchor="middle" fill="#f2cc60" font-size="9.5" font-weight="600" class="mono">{val}</text>'
+            )
+
+    poly_str = " ".join(f"{x:.1f},{y:.1f}" for x, y in curve_pts)
+
+    # Right panel: Day-of-week cadence (inside x: 560..879)
+    dow_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    d_max = max(max(dow_totals), 1)
+    peak_dow = dow_totals.index(max(dow_totals)) if any(dow_totals) else 0
+    dow_rows = []
+    for i, nm in enumerate(dow_names):
+        val = dow_totals[i]
+        ry = 64 + i * 18.2
+        track_x, track_w = 620, 200
+        fw = max((val / d_max) * track_w, 3.0 if val > 0 else 0.0)
+        is_peak = i == peak_dow and val > 0
+        bar_col = "#f2cc60" if is_peak else "#39d353"
+        bar_op = "0.95" if is_peak else f"{0.35 + 0.55 * (val / d_max):.2f}"
+        lbl_col = "#f2cc60" if is_peak else "#8b949e"
+        cnt_col = "#f2cc60" if is_peak else "#c9d1d9"
+        dow_rows.append(
+            f'<text x="582" y="{ry + 7.5:.1f}" fill="{lbl_col}" font-size="10.5" class="mono">{nm}</text>'
+            f'<rect x="{track_x}" y="{ry:.1f}" width="{track_w}" height="8" rx="4" fill="#161b22"/>'
+            + (
+                f'<rect x="{track_x}" y="{ry:.1f}" width="{fw:.1f}" height="8" rx="4" fill="{bar_col}" opacity="{bar_op}"/>'
+                if fw > 0
+                else ""
+            )
+            + f'<text x="854" y="{ry + 7.5:.1f}" text-anchor="end" fill="{cnt_col}" font-size="10.5" class="mono">{val}</text>'
+        )
+
+    peak_day_name = dow_names[peak_dow]
+    peak_month_label = (
+        dt.datetime.strptime(recent_months[peak_m_idx] + "-01", "%Y-%m-%d").strftime("%b %Y")
+        if recent_months
+        else "—"
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+  <style>
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }}
+  </style>
+
+  <!-- Left panel: Monthly Rhythm -->
+  <rect x="1" y="1" width="548" height="{H - 2}" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="28" y="30" fill="#6e7681" font-size="10" letter-spacing="1.6" class="mono">MONTHLY RHYTHM</text>
+  <text x="28" y="48" fill="#e6edf3" font-size="13.5" font-weight="600" class="sans">Commit volume across 12 months</text>
+  <text x="522" y="30" text-anchor="end" fill="#f2cc60" font-size="10.5" class="mono">peak: {peak_month_label}</text>
+
+  <!-- Subtle guide lines -->
+  <line x1="{cx0}" y1="{cy0}" x2="{cx0 + cw}" y2="{cy0}" stroke="#1c2128" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="{cx0}" y1="{cy0 + ch * 0.5:.1f}" x2="{cx0 + cw}" y2="{cy0 + ch * 0.5:.1f}" stroke="#1c2128" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="{cx0}" y1="{cy0 + ch}" x2="{cx0 + cw}" y2="{cy0 + ch}" stroke="#21262d" stroke-width="1"/>
+
+  {"".join(bars_svg)}
+  {f'<polyline points="{poly_str}" fill="none" stroke="#e6edf3" stroke-width="1.2" opacity="0.28" stroke-linejoin="round"/>' if len(curve_pts) > 1 else ''}
+
+  <!-- Right panel: Day-of-week cadence -->
+  <rect x="561" y="1" width="318" height="{H - 2}" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="582" y="30" fill="#6e7681" font-size="10" letter-spacing="1.6" class="mono">WEEKLY CADENCE</text>
+  <text x="582" y="48" fill="#e6edf3" font-size="13.5" font-weight="600" class="sans">Most active: <tspan fill="#f2cc60">{peak_day_name}</tspan></text>
+  {"".join(dow_rows)}
+</svg>
+"""
+
+
 def select_featured_repos(repos: list[dict]) -> list[dict]:
     by_name = {r["name"]: r for r in repos if not r.get("fork") and r["name"] != USERNAME}
     picked = []
@@ -893,6 +1029,9 @@ def main():
     )
     (OUT_DIR / "contribution-city.svg").write_text(
         generate_city_svg(days, total_contribs, stats), encoding="utf-8"
+    )
+    (OUT_DIR / "rhythm.svg").write_text(
+        generate_rhythm_svg(days), encoding="utf-8"
     )
 
     featured = select_featured_repos(repos)
