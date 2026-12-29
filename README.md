@@ -63,9 +63,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,ts,js,react,nextjs,nodejs,flask,fastapi,tailwind,postgres,docker,git,github,vscode&theme=dark&perline=14" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,js,react,nextjs,nodejs,flask,fastapi,tailwind,postgres,docker,git,github,vscode&theme=light&perline=14" />
-    <img src="https://skillicons.dev/icons?i=py,ts,js,react,nextjs,nodejs,flask,fastapi,tailwind,postgres,docker,git,github,vscode&theme=dark&perline=14" alt="Tech Stack" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img src="./assets/stack-dark.svg" alt="Tech Stack" width="640" />
   </picture>
 </div>
 
