@@ -28,7 +28,7 @@
   <text x="267" y="84" fill="#f0f6fc" font-size="40" font-weight="700" letter-spacing="-1.5" class="sans">3<tspan font-size="16" fill="#8b949e" font-weight="500">d</tspan></text>
   <line x1="267" y1="108" x2="417" y2="108" stroke="#21262d" stroke-width="1"/>
   <text x="267" y="130" fill="#8b949e" font-size="11" class="mono">current</text>
-  <text x="417" y="130" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="600" class="mono">1d</text>
+  <text x="417" y="130" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="600" class="mono">0d</text>
   <text x="267" y="150" fill="#8b949e" font-size="11" class="mono">peak (Nov 29)</text>
   <text x="417" y="150" text-anchor="end" fill="#f2cc60" font-size="11.5" font-weight="600" class="mono">28 commits</text>
 
